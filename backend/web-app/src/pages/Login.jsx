@@ -10,13 +10,20 @@ import {
   Alert,
 } from "@mui/material";
 
-import GoogleIcon from "@mui/icons-material/Google";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { logIn, isAuthenticated } from "../services/authenticationService";
+import {
+  logIn,
+  logInWithGoogle,
+  isAuthenticated,
+} from "../services/authenticationService";
+import { getErrorMessage } from "../utils/errorMessage";
+
+const GOOGLE_CLIENT_ID = process.env.REACT_APP_GOOGLE_CLIENT_ID?.trim();
 
 export default function Login() {
   const navigate = useNavigate();
+  const googleButtonRef = useRef(null);
 
   const handleCloseSnackBar = (event, reason) => {
     if (reason === "clickaway") {
@@ -24,12 +31,6 @@ export default function Login() {
     }
 
     setSnackBarOpen(false);
-  };
-
-  const handleClick = () => {
-    alert(
-      "Please refer to Oauth2 series for this implemetation guidelines. https://www.youtube.com/playlist?list=PL2xsxmVse9IbweCh6QKqZhousfEWabSeq"
-    );
   };
 
   useEffect(() => {
@@ -51,11 +52,49 @@ export default function Login() {
       console.log("Response body:", response.data);
       navigate("/");
     } catch (error) {
-      const errorResponse = error.response.data;
-      setSnackBarMessage(errorResponse.message);
+      setSnackBarMessage(getErrorMessage(error, "Đăng nhập thất bại. Vui lòng thử lại."));
       setSnackBarOpen(true);
     }
   };
+
+  const handleGoogleCredential = async (credentialResponse) => {
+    try {
+      await logInWithGoogle(credentialResponse.credential);
+      navigate("/");
+    } catch (error) {
+      setSnackBarMessage(getErrorMessage(error, "Đăng nhập Google thất bại."));
+      setSnackBarOpen(true);
+    }
+  };
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return;
+    let cancelled = false;
+    let interval;
+
+    const renderGoogleButton = () => {
+      if (window.google?.accounts?.id) {
+        clearInterval(interval);
+        if (cancelled || !googleButtonRef.current) return;
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+        });
+        window.google.accounts.id.renderButton(googleButtonRef.current, {
+          theme: "outline",
+          size: "large",
+          width: 320,
+        });
+      }
+    };
+    renderGoogleButton();
+    interval = setInterval(renderGoogleButton, 100);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <>
@@ -93,7 +132,7 @@ export default function Login() {
         >
           <CardContent>
             <Typography variant="h5" component="h1" gutterBottom>
-              Welcome to Devtetia
+              Welcome to Travel Assist
             </Typography>
             <Box
               component="form"
@@ -126,7 +165,6 @@ export default function Login() {
                 variant="contained"
                 color="primary"
                 size="large"
-                onClick={handleSubmit}
                 fullWidth
                 sx={{
                   mt: "15px",
@@ -139,23 +177,30 @@ export default function Login() {
             </Box>
 
             <Box display="flex" flexDirection="column" width="100%" gap="25px">
+              {GOOGLE_CLIENT_ID ? (
+                <Box display="flex" justifyContent="center">
+                  <div ref={googleButtonRef} />
+                </Box>
+              ) : (
+                <Button
+                  type="button"
+                  variant="contained"
+                  color="secondary"
+                  size="large"
+                  disabled
+                  fullWidth
+                  sx={{ gap: "10px" }}
+                  title="Thiếu REACT_APP_GOOGLE_CLIENT_ID trong .env"
+                >
+                  Continue with Google (chưa cấu hình)
+                </Button>
+              )}
               <Button
                 type="button"
                 variant="contained"
-                color="secondary"
-                size="large"
-                onClick={handleClick}
-                fullWidth
-                sx={{ gap: "10px" }}
-              >
-                <GoogleIcon />
-                Continue with Google
-              </Button>
-              <Button
-                type="submit"
-                variant="contained"
                 color="success"
                 size="large"
+                onClick={() => navigate("/register")}
               >
                 Create an account
               </Button>

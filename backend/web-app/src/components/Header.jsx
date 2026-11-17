@@ -171,7 +171,7 @@ export default function Header() {
         color="inherit"
         aria-label="open drawer"
         sx={{ mr: 2 }}
-        onClick={() => (window.location.href = "/")}
+        onClick={() => (window.location.href = "/feed")}
       >
         <Box
           component={"img"}
@@ -180,7 +180,7 @@ export default function Header() {
             height: "35px",
             borderRadius: 6,
           }}
-          src="/logo/devteria-logo.png"
+          src="/logo/vietnamDigitalTourism.png"
         ></Box>
       </IconButton>
       <Search>

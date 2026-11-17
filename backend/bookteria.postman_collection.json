@@ -137,7 +137,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "/C:/Users/devteria/Pictures/Screenshots/Screenshot 2025-03-16 153726.png"
+									"src": "/C:/Users/travelassistant/Pictures/Screenshots/Screenshot 2025-03-16 153726.png"
 								}
 							]
 						},
@@ -923,7 +923,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"sender\": {\n        \"name\": \"Devteria DotCom\",\n        \"email\": \"devteriadotcom@gmail.com\"\n    },\n    \"replyTo\": {\n        \"name\": \"Devteria DotCom\",\n        \"email\": \"devteriadotcom@gmail.com\"\n    },\n    \"to\": [\n        {\n            \"email\": \"devteriadotcom@yopmail.com\",\n            \"name\": \"John Doe\"\n        }\n    ],\n    \"subject\": \"Hello, welcome to devteria\",\n    \"htmlContent\": \"<html><head></head><body><p>Hello,</p>This is my first transactional email sent from Brevo.</p></body></html>\"\n}",
+							"raw": "{\n    \"sender\": {\n        \"name\": \"TravelAssistant DotCom\",\n        \"email\": \"travelassistantdotcom@gmail.com\"\n    },\n    \"replyTo\": {\n        \"name\": \"TravelAssistant DotCom\",\n        \"email\": \"travelassistantdotcom@gmail.com\"\n    },\n    \"to\": [\n        {\n            \"email\": \"travelassistantdotcom@yopmail.com\",\n            \"name\": \"John Doe\"\n        }\n    ],\n    \"subject\": \"Hello, welcome to travelassistant\",\n    \"htmlContent\": \"<html><head></head><body><p>Hello,</p>This is my first transactional email sent from Brevo.</p></body></html>\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -977,7 +977,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"to\": {\n        \"email\": \"devteriadotcom@yopmail.com\",\n        \"name\": \"John Doe\"\n    },\n    \"subject\": \"Hello, welcome to devteria\",\n    \"htmlContent\": \"<html><head></head><body><p>Hello,</p>Welcome onboard.</p></body></html>\"\n}",
+							"raw": "{\n    \"to\": {\n        \"email\": \"travelassistantdotcom@yopmail.com\",\n        \"name\": \"John Doe\"\n    },\n    \"subject\": \"Hello, welcome to travelassistant\",\n    \"htmlContent\": \"<html><head></head><body><p>Hello,</p>Welcome onboard.</p></body></html>\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1104,7 +1104,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "/C:/Users/devteria/Pictures/Screenshots/Screenshot 2025-03-16 153906.png"
+									"src": "/C:/Users/travelassistant/Pictures/Screenshots/Screenshot 2025-03-16 153906.png"
 								}
 							]
 						},
@@ -1145,7 +1145,7 @@
 								{
 									"key": "file",
 									"type": "file",
-									"src": "/C:/Users/devteria/Pictures/Screenshots/Screenshot 2025-03-30 174329.png"
+									"src": "/C:/Users/travelassistant/Pictures/Screenshots/Screenshot 2025-03-30 174329.png"
 								}
 							]
 						},

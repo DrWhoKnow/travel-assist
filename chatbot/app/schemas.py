@@ -27,3 +27,14 @@ class NluResult(BaseModel):
     criteria: Criteria
     missing: list[str] = []
     clarifying_question: str | None = None
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "model"]
+    text: str
+
+class ChatRequest(BaseModel):
+    message: str
+    history: list[ChatMessage] = []
+
+class ChatResponse(BaseModel):
+    reply: str

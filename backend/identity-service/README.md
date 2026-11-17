@@ -15,7 +15,15 @@ This microservice is responsible for:
 * A MySQL server
 
 ## Start application
-`mvn spring-boot:run`
+Set `REACT_APP_GOOGLE_CLIENT_ID` to the same value used by `backend/web-app/.env`, then start the service from this directory:
+
+PowerShell:
+```powershell
+$env:REACT_APP_GOOGLE_CLIENT_ID = (Get-Content ../web-app/.env | Where-Object { $_ -match '^REACT_APP_GOOGLE_CLIENT_ID=' } | Select-Object -First 1).Split('=', 2)[1]
+mvn spring-boot:run
+```
+
+The identity service reads this variable as its Google OAuth client ID. `GOOGLE_CLIENT_ID`, when set, takes precedence.
 
 ## Build application
 `mvn clean package`

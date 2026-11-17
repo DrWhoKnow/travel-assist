@@ -6,7 +6,11 @@ import {
   CircularProgress,
   Typography,
   Avatar,
+  Chip,
   Divider,
+  MenuItem,
+  Select,
+  Stack,
   TextField,
   Button,
   Snackbar,
@@ -23,8 +27,15 @@ import {
   updateProfile,
   uploadAvatar,
 } from "../services/userService";
-import { isAuthenticated, logOut } from "../services/authenticationService";
+import { isAuthenticated, logOut, getRoles } from "../services/authenticationService";
+import { createRoleUpgradeRequest, getMyRoleUpgradeRequests } from "../services/adminService";
 import Scene from "./Scene";
+
+const REQUEST_STATUS_LABEL = {
+  PENDING: "Đang chờ duyệt",
+  APPROVED: "Đã chấp thuận",
+  REJECTED: "Đã từ chối",
+};
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -39,6 +50,37 @@ export default function Profile() {
   const [snackbarSeverity, setSnackbarSeverity] = useState("success");
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
+  const roles = getRoles();
+  const [requestedRole, setRequestedRole] = useState("BUSINESS");
+  const [requestNote, setRequestNote] = useState("");
+  const [myRequests, setMyRequests] = useState([]);
+  const [submittingRequest, setSubmittingRequest] = useState(false);
+
+  const loadMyRequests = () => {
+    getMyRoleUpgradeRequests()
+      .then((response) => setMyRequests(response.data.result))
+      .catch(() => setMyRequests([]));
+  };
+
+  const handleSubmitUpgradeRequest = async () => {
+    setSubmittingRequest(true);
+    try {
+      await createRoleUpgradeRequest(requestedRole, requestNote);
+      setSnackbarMessage("Đã gửi yêu cầu nâng cấp vai trò, chờ quản trị viên duyệt.");
+      setSnackbarSeverity("success");
+      setSnackbarOpen(true);
+      setRequestNote("");
+      loadMyRequests();
+    } catch (error) {
+      setSnackbarMessage(
+        error.response?.data?.message || "Không gửi được yêu cầu (có thể đã có yêu cầu đang chờ)."
+      );
+      setSnackbarSeverity("error");
+      setSnackbarOpen(true);
+    } finally {
+      setSubmittingRequest(false);
+    }
+  };
 
   const getUserDetails = async () => {
     try {
@@ -156,6 +198,7 @@ export default function Profile() {
       navigate("/login");
     } else {
       getUserDetails();
+      loadMyRequests();
     }
   }, [navigate]);
 
@@ -291,7 +334,7 @@ export default function Profile() {
                 mb: "20px",
               }}
             >
-              Welcome back to Devteria, {userDetails.username} !
+              Welcome back, {userDetails.username} !
             </Typography>
             <Box
               sx={{
@@ -460,7 +503,76 @@ export default function Profile() {
             </Box>
           </Box>
         </Card>
-      ) : (
+      ) : null}
+
+      {userDetails && (
+        <Card sx={{ minWidth: 350, maxWidth: 500, boxShadow: 3, borderRadius: 2, padding: 3, mt: 3 }}>
+          <Typography sx={{ fontWeight: 700, mb: 1.5 }}>Vai trò của bạn</Typography>
+          <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: "wrap", gap: 1 }}>
+            {roles.length === 0 ? (
+              <Chip label="USER" size="small" />
+            ) : (
+              roles.map((r) => <Chip key={r} label={r} size="small" color={r === "ADMIN" ? "error" : "primary"} />)
+            )}
+          </Stack>
+
+          {!roles.includes("BUSINESS") && !roles.includes("GOVERNMENT") && !roles.includes("ADMIN") && (
+            <>
+              <Divider sx={{ mb: 2 }} />
+              <Typography sx={{ fontWeight: 600, mb: 1, fontSize: 14 }}>
+                Xin nâng cấp vai trò (cần quản trị viên duyệt)
+              </Typography>
+              <Stack spacing={1.5}>
+                <Select
+                  size="small"
+                  value={requestedRole}
+                  onChange={(e) => setRequestedRole(e.target.value)}
+                >
+                  <MenuItem value="BUSINESS">BUSINESS — Doanh nghiệp du lịch</MenuItem>
+                  <MenuItem value="GOVERNMENT">GOVERNMENT — Cơ quan quản lý du lịch</MenuItem>
+                </Select>
+                <TextField
+                  size="small"
+                  multiline
+                  minRows={2}
+                  placeholder="Thông tin xác minh (tên doanh nghiệp/cơ quan, giấy phép, v.v.)"
+                  value={requestNote}
+                  onChange={(e) => setRequestNote(e.target.value)}
+                />
+                <Button
+                  variant="contained"
+                  disabled={submittingRequest}
+                  onClick={handleSubmitUpgradeRequest}
+                >
+                  Gửi yêu cầu
+                </Button>
+              </Stack>
+            </>
+          )}
+
+          {myRequests.length > 0 && (
+            <>
+              <Divider sx={{ my: 2 }} />
+              <Typography sx={{ fontWeight: 600, mb: 1, fontSize: 14 }}>
+                Yêu cầu của bạn
+              </Typography>
+              <Stack spacing={1}>
+                {myRequests.map((r) => (
+                  <Box
+                    key={r.id}
+                    sx={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}
+                  >
+                    <span>{r.requestedRole}</span>
+                    <span>{REQUEST_STATUS_LABEL[r.status] || r.status}</span>
+                  </Box>
+                ))}
+              </Stack>
+            </>
+          )}
+        </Card>
+      )}
+
+      {!userDetails && (
         <Box
           sx={{
             display: "flex",
