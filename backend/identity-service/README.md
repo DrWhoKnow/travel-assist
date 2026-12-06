@@ -15,11 +15,11 @@ This microservice is responsible for:
 * A MySQL server
 
 ## Start application
-Set `REACT_APP_GOOGLE_CLIENT_ID` to the same value used by `backend/web-app/.env`, then start the service from this directory:
+Set `REACT_APP_GOOGLE_CLIENT_ID` to the same value used by `frontend/.env`, then start the service from this directory:
 
 PowerShell:
 ```powershell
-$env:REACT_APP_GOOGLE_CLIENT_ID = (Get-Content ../web-app/.env | Where-Object { $_ -match '^REACT_APP_GOOGLE_CLIENT_ID=' } | Select-Object -First 1).Split('=', 2)[1]
+$env:REACT_APP_GOOGLE_CLIENT_ID = (Get-Content ../../frontend/.env | Where-Object { $_ -match '^REACT_APP_GOOGLE_CLIENT_ID=' } | Select-Object -First 1).Split('=', 2)[1]
 mvn spring-boot:run
 ```
 

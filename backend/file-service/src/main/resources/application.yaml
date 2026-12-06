@@ -16,3 +16,6 @@ app:
   file:
     storage-dir: C:/upload
     download-prefix: http://localhost:8888/api/v1/file/media/download/
+
+jwt:
+  signerKey: "1TjXchw5FloESb63Kc+DFhTARvpWL4jUGCwfGWxuG5SIf/1y/LgJxHnMqaF6A/ij"

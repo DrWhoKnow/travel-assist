@@ -31,4 +31,6 @@ app:
   services:
     profile: http://localhost:8081/profile
   google:
-    client-id: "${GOOGLE_CLIENT_ID:${REACT_APP_GOOGLE_CLIENT_ID:}}"
+    # Giá trị mặc định dùng cho môi trường dev (khớp với OAuthConfig.clientId ở frontend);
+    # vẫn có thể override qua biến môi trường GOOGLE_CLIENT_ID khi deploy ở môi trường khác.
+    client-id: "${GOOGLE_CLIENT_ID:663856437946-6osav51957l1pr9l9eqbt1m3e2prvsv9.apps.googleusercontent.com}"

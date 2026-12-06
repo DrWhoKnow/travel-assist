@@ -6,6 +6,7 @@ from .nlu import understand
 from .dialogue import merge
 from .llm.gemini import GeminiLLM
 from .search_client import get_ranking_context
+from .rag.retrieve import retrieve_context
 
 load_dotenv()
 
@@ -28,7 +29,10 @@ def nlu(req: NluRequest):
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     history = [{"role": turn.role, "text": turn.text} for turn in req.history]
-    ranking_context = get_ranking_context()
+    # RAG: truy xuất ngữ nghĩa từ CSDL vector theo đúng câu hỏi; nếu chưa có dữ liệu/lỗi
+    # thì fallback về context tĩnh (toàn bộ bảng xếp hạng) như trước.
+    rag_context = retrieve_context(req.message)
+    ranking_context = rag_context or get_ranking_context()
     system = f"{CHAT_SYSTEM}\n\n{ranking_context}" if ranking_context else CHAT_SYSTEM
     reply = llm.chat(system, history, req.message)
     return ChatResponse(reply=reply)
