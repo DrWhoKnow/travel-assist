@@ -32,9 +32,9 @@
   min-height: 56px;
   padding: 10px 16px;
   border-radius: 999px;
-  border: 2px solid #8b1e2d;
+  border: 2px solid #0F6B63;
   background: #ffffff;
-  color: #8b1e2d;
+  color: #0F6B63;
   font-size: 0.9rem;
   font-weight: 600;
   font-family: inherit;
@@ -44,16 +44,16 @@
 }
 
 .region-button:hover {
-  background: rgba(139, 30, 45, 0.08);
+  background: rgba(15, 107, 99, 0.08);
 }
 
 .region-button--active {
-  background: #8b1e2d;
+  background: #0F6B63;
   color: #ffffff;
 }
 
 .region-button--active:hover {
-  background: #8b1e2d;
+  background: #0F6B63;
 }
 
 .region-gallery {
@@ -94,8 +94,8 @@
 .region-gallery__province-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f5e9ea;
-  color: #8b1e2d;
+  background: #e3f1ef;
+  color: #0F6B63;
   font-size: 0.8rem;
   font-weight: 500;
 }

@@ -4,8 +4,8 @@ import L from "leaflet";
 import { normalizeProvinceName } from "../../utils/vietnamRegions";
 
 const COLOR_DEFAULT = "#E5E7EB";
-const COLOR_SELECTED = "#D98991";
-const COLOR_HOVERED = "#A51D26";
+const COLOR_SELECTED = "#5FB3A8";
+const COLOR_HOVERED = "#0A4A45";
 const COLOR_BORDER = "#FFFFFF";
 
 // Canh bản đồ vừa khít với toàn bộ ranh giới GeoJSON, chỉ chạy một lần khi dữ

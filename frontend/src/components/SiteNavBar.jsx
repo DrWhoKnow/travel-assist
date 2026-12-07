@@ -41,17 +41,17 @@ export default function SiteNavBar({ position = "sticky" }) {
   const closeMenu = () => setAccountMenuAnchor(null);
 
   return (
-    <AppBar position={position} color="transparent" elevation={0} sx={{ bgcolor: "white", borderBottom: "1px solid #eee" }}>
-      <Toolbar sx={{ justifyContent: "space-between" }}>
+    <AppBar position={position} color="transparent" elevation={0} sx={{ bgcolor: "rgba(250,248,243,0.82)", backdropFilter: "saturate(180%) blur(14px)", borderBottom: "1px solid rgba(14,34,38,0.08)" }}>
+      <Toolbar sx={{ justifyContent: "space-between", px: { xs: 1, sm: 3 }, gap: 0.5 }}>
         <Stack direction="row" spacing={1} alignItems="center" onClick={() => navigate("/")} sx={{ cursor: "pointer" }}>
           <Avatar src="/logo/vietnamDigitalTourism.png" alt="Travel Assistant" sx={{ bgcolor: "white" }} />
-          <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
+          <Typography variant="h6" sx={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: { xs: "0.88rem", sm: "1.3rem" }, whiteSpace: "nowrap", letterSpacing: "-0.01em", color: "primary.dark" }}>
             Travel Assistant
           </Typography>
         </Stack>
 
-        <Stack direction="row" spacing={1.5} alignItems="center">
-          <Button onClick={() => navigate("/destinations")}>Xếp hạng</Button>
+        <Stack direction="row" spacing={{ xs: 0.5, sm: 1.5 }} alignItems="center">
+          <Button sx={{ whiteSpace: "nowrap", minWidth: 0 }} onClick={() => navigate("/destinations")}>Xếp hạng</Button>
           {authenticated ? (
             <>
               <IconButton
@@ -98,7 +98,7 @@ export default function SiteNavBar({ position = "sticky" }) {
               </Menu>
             </>
           ) : (
-            <Button variant="contained" onClick={() => navigate("/login")}>
+            <Button variant="contained" sx={{ whiteSpace: "nowrap", px: { xs: 1.75, sm: 2.5 } }} onClick={() => navigate("/login")}>
               Đăng nhập
             </Button>
           )}

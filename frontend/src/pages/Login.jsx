@@ -21,18 +21,20 @@ export default function Login() {
       justifyContent="center"
       minHeight="100vh"
       sx={{
-        background: "linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%)",
+        background: "radial-gradient(900px 500px at 10% 0%, rgba(242,165,65,.22), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(15,107,99,.18), transparent 60%), #FAF8F3",
         p: 2,
       }}
     >
       <Paper
-        elevation={6}
+        elevation={0}
         sx={{
           display: "flex",
           width: "100%",
           maxWidth: 960,
-          borderRadius: 4,
+          borderRadius: 6,
           overflow: "hidden",
+          border: "1px solid rgba(14,34,38,.08)",
+          boxShadow: "0 30px 80px rgba(14,34,38,.16)",
         }}
       >
         {/* Left side - brand panel */}
@@ -45,7 +47,10 @@ export default function Login() {
             width: "50%",
             p: 4,
             textAlign: "center",
-            background: "linear-gradient(135deg, #dbeafe 0%, #c7d2fe 100%)",
+            color: "#fff",
+            backgroundImage: "linear-gradient(180deg, rgba(10,74,69,.78), rgba(14,34,38,.92)), url(/hoa_sen.jpg)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         >
           <Box
@@ -57,8 +62,8 @@ export default function Login() {
               alignItems: "center",
               justifyContent: "center",
               mb: 3,
-              background: "linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)",
-              boxShadow: "0 8px 20px rgba(59,130,246,0.35)",
+              background: "linear-gradient(135deg, #F2A541 0%, #E4572E 100%)",
+              boxShadow: "0 8px 24px rgba(228,87,46,0.4)",
             }}
           >
             <ArrowForwardIcon sx={{ color: "#fff" }} />
@@ -68,15 +73,12 @@ export default function Login() {
             fontWeight={700}
             sx={{
               mb: 1.5,
-              backgroundImage: "linear-gradient(90deg, #2563eb, #4f46e5)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
+              color: "#fff",
             }}
           >
             Travel Assistant
           </Typography>
-          <Typography variant="body2" color="text.secondary" maxWidth={280}>
+          <Typography variant="body2" sx={{ color: "rgba(255,255,255,.85)" }} maxWidth={300}>
             Đăng nhập để khám phá Việt Nam cùng trợ lý du lịch AI, tìm kiếm những điểm đến hấp
             dẫn và xây dựng hành trình phù hợp với sở thích của bạn.
           </Typography>

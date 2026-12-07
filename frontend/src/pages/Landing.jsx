@@ -115,7 +115,7 @@ function SideBanner({ src, side }) {
         overflow: "hidden",
         boxShadow: 3,
         zIndex: 5,
-        bgcolor: "#0f2027",
+        bgcolor: "#F1EDE3",
       }}
     >
       <Box
@@ -274,18 +274,18 @@ export default function Landing() {
         position="sticky"
         color="transparent"
         elevation={0}
-        sx={{ bgcolor: "white", borderBottom: "1px solid #eee" }}
+        sx={{ bgcolor: "rgba(250,248,243,0.82)", backdropFilter: "saturate(180%) blur(14px)", borderBottom: "1px solid rgba(14,34,38,0.08)" }}
       >
-        <Toolbar sx={{ justifyContent: "space-between" }}>
+        <Toolbar sx={{ justifyContent: "space-between", px: { xs: 1, sm: 3 }, gap: 0.5 }}>
           <Stack direction="row" spacing={1} alignItems="center">
             <Avatar src="/logo/vietnamDigitalTourism.png" alt="Travel Assistant" sx={{ bgcolor: "white" }} />
-            <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
+            <Typography variant="h6" sx={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: { xs: "0.88rem", sm: "1.3rem" }, whiteSpace: "nowrap", letterSpacing: "-0.01em", color: "primary.dark" }}>
               Travel Assistant
             </Typography>
           </Stack>
 
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <Button onClick={() => navigate("/destinations")}>Xếp hạng</Button>
+          <Stack direction="row" spacing={{ xs: 0.5, sm: 1.5 }} alignItems="center">
+            <Button sx={{ whiteSpace: "nowrap", minWidth: 0 }} onClick={() => navigate("/destinations")}>Xếp hạng</Button>
             {authenticated ? (
               <>
                 <IconButton
@@ -322,7 +322,7 @@ export default function Landing() {
               </>
             ) : (
               <>
-                <Button variant="contained" onClick={() => navigate("/login")}>
+                <Button variant="contained" sx={{ whiteSpace: "nowrap", px: { xs: 1.75, sm: 2.5 } }} onClick={() => navigate("/login")}>
                   Đăng nhập
                 </Button>
               </>
@@ -342,13 +342,13 @@ export default function Landing() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           color: "white",
-          pt: { xs: 8, md: 12 },
-          pb: { xs: 14, md: 18 },
+          pt: { xs: 9, md: 15 },
+          pb: { xs: 16, md: 22 },
           "&::before": {
             content: '""',
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(135deg, rgba(15,32,39,0.75) 0%, rgba(32,58,67,0.75) 50%, rgba(44,83,100,0.75) 100%)",
+            background: "linear-gradient(180deg, rgba(8,38,40,0.55) 0%, rgba(10,74,69,0.72) 60%, rgba(14,34,38,0.92) 100%)",
           },
         }}
       >
@@ -368,32 +368,37 @@ export default function Landing() {
               }}
             />
             <Typography
-              variant="h3"
+              variant="h1"
               sx={{
-                fontFamily: "'Poppins', 'Roboto', sans-serif",
-                fontWeight: 700,
-                lineHeight: 1.3,
-                letterSpacing: 0,
+                fontSize: { xs: "2.4rem", sm: "3.4rem", md: "4.4rem" },
+                lineHeight: 1.08,
                 color: "#ffffff",
-                textShadow: "0 2px 14px rgba(0,0,0,0.45)",
+                textShadow: "0 2px 24px rgba(0,0,0,0.35)",
+                textWrap: "balance",
               }}
             >
-              Chuyến đi trong mơ, chỉ cách một tin nhắn
+              Chuyến đi trong mơ,
+              <br />
+              chỉ cách{" "}
+              <Box component="span" sx={{ fontStyle: "italic", color: "#F2A541" }}>
+                một tin nhắn
+              </Box>
             </Typography>
             <Box
               sx={{
                 width: 72,
                 height: 4,
                 borderRadius: 2,
-                background: "linear-gradient(90deg, #ffd54f, #4fc3f7)",
+                background: "linear-gradient(90deg, #F2A541, #E4572E)",
               }}
             />
             <Typography
               variant="h6"
               sx={{
-                opacity: 0.9,
+                opacity: 0.92,
                 fontWeight: 400,
-                maxWidth: 560,
+                lineHeight: 1.7,
+                maxWidth: 580,
                 textShadow: "0 1px 8px rgba(0,0,0,0.3)",
               }}
             >
@@ -405,7 +410,7 @@ export default function Landing() {
       </Box>
 
       <Container maxWidth="md" sx={{ mt: { xs: -10, md: -12 } }}>
-        <Card sx={{ borderRadius: 3, p: { xs: 2, md: 3 }, boxShadow: 6 }}>
+        <Card sx={{ borderRadius: 4, p: { xs: 1.5, md: 2 }, boxShadow: "0 24px 60px rgba(8,38,40,0.28)" }}>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               fullWidth
@@ -415,7 +420,8 @@ export default function Landing() {
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
               sx={{
                 "& .MuiOutlinedInput-root": {
-                  bgcolor: "#e3f2fd",
+                  bgcolor: "#F4F1EA",
+                  "& fieldset": { borderColor: "transparent" },
                 },
               }}
             />
@@ -484,7 +490,10 @@ export default function Landing() {
       </Container>
 
       <Container maxWidth="lg" sx={{ mt: 10 }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, textAlign: "center" }}>
+        <Typography sx={{ textAlign: "center", color: "secondary.dark", fontWeight: 700, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", mb: 1 }}>
+          Khám phá theo vùng
+        </Typography>
+        <Typography variant="h3" sx={{ mb: 1.5, textAlign: "center", fontSize: { xs: "2rem", md: "2.75rem" } }}>
           Bản đồ du lịch Việt Nam
         </Typography>
         <Typography sx={{ color: "text.secondary", textAlign: "center", mb: 4 }}>
@@ -499,7 +508,10 @@ export default function Landing() {
       </Container>
 
       <Container maxWidth="lg" sx={{ mt: 10, mb: 8 }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, textAlign: "center" }}>
+        <Typography sx={{ textAlign: "center", color: "secondary.dark", fontWeight: 700, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", mb: 1 }}>
+          Được yêu thích
+        </Typography>
+        <Typography variant="h3" sx={{ mb: 1.5, textAlign: "center", fontSize: { xs: "2rem", md: "2.75rem" } }}>
           Điểm đến nổi bật
         </Typography>
         <Typography sx={{ color: "text.secondary", textAlign: "center", mb: 4 }}>
@@ -514,10 +526,18 @@ export default function Landing() {
           <Grid container spacing={3}>
             {featuredSpots.map((place) => (
               <Grid item xs={12} sm={6} md={4} key={place.path}>
-                <Card sx={{ borderRadius: 3, overflow: "hidden", height: "100%" }}>
+                <Card
+                  sx={{
+                    borderRadius: 4,
+                    overflow: "hidden",
+                    height: "100%",
+                    "&:hover": { transform: "translateY(-6px)", boxShadow: "0 20px 44px rgba(14,34,38,0.16)" },
+                    "&:hover img": { transform: "scale(1.06)" },
+                  }}
+                >
                   <Box
                     sx={{
-                      height: 140,
+                      height: 190,
                       position: "relative",
                       cursor: "pointer",
                       overflow: "hidden",
@@ -529,7 +549,7 @@ export default function Landing() {
                       src={place.image}
                       alt={place.name}
                       loading="lazy"
-                      sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                      sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform .6s ease" }}
                     />
                   </Box>
                   <Box sx={{ p: 2.5 }}>
@@ -565,16 +585,18 @@ export default function Landing() {
         )}
       </Container>
 
-      <Box sx={{ bgcolor: "#f5f6fa", py: 8 }}>
+      <Box sx={{ bgcolor: "#F1EDE3", py: { xs: 8, md: 11 } }}>
         <Container maxWidth="lg">
-          <Typography variant="h4" sx={{ fontWeight: 700, mb: 5, textAlign: "center" }}>
+          <Typography variant="h3" sx={{ mb: 6, textAlign: "center", fontSize: { xs: "2rem", md: "2.75rem" } }}>
             Vì sao chọn Travel Assist?
           </Typography>
           <Grid container spacing={4}>
             {FEATURES.map((feature) => (
               <Grid item xs={12} sm={6} md={3} key={feature.title}>
-                <Stack spacing={1.5} alignItems="center" textAlign="center">
-                  {feature.icon}
+                <Stack spacing={1.5} alignItems="center" textAlign="center" sx={{ p: 3, height: "100%", bgcolor: "#fff", borderRadius: 4, border: "1px solid rgba(14,34,38,.08)", transition: "transform .25s ease, box-shadow .25s ease", "&:hover": { transform: "translateY(-4px)", boxShadow: "0 16px 36px rgba(14,34,38,.10)" } }}>
+                  <Box sx={{ width: 56, height: 56, borderRadius: "16px", display: "grid", placeItems: "center", bgcolor: "rgba(15,107,99,.10)" }}>
+                    {feature.icon}
+                  </Box>
                   <Typography sx={{ fontWeight: 700 }}>{feature.title}</Typography>
                   <Typography sx={{ color: "text.secondary", fontSize: 14 }}>
                     {feature.description}
@@ -588,14 +610,14 @@ export default function Landing() {
 
       <Box
         sx={{
-          background: "linear-gradient(135deg, #2c5364 0%, #203a43 100%)",
+          background: "radial-gradient(1200px 400px at 85% -20%, rgba(242,165,65,.28), transparent 60%), linear-gradient(135deg, #0F6B63 0%, #0A4A45 100%)",
           color: "white",
-          py: 8,
+          py: { xs: 9, md: 12 },
           textAlign: "center",
         }}
       >
         <Container maxWidth="sm">
-          <Typography variant="h4" sx={{ fontWeight: 700, mb: 2 }}>
+          <Typography variant="h3" sx={{ mb: 2, fontSize: { xs: "2rem", md: "2.75rem" } }}>
             Sẵn sàng cho chuyến đi tiếp theo?
           </Typography>
           <Typography sx={{ opacity: 0.85, mb: 3 }}>
