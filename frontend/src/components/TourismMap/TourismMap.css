@@ -1,0 +1,101 @@
+.vietnam-map-container {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 12px;
+}
+
+/* Màu tô của mỗi tỉnh/thành chuyển mượt khi hover/chọn vùng, tránh giật khi
+   di chuột qua lại giữa các đường biên liền kề. */
+.vietnam-map-province {
+  transition: fill 0.15s ease;
+  cursor: pointer;
+}
+
+.region-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .region-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.region-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid #8b1e2d;
+  background: #ffffff;
+  color: #8b1e2d;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.region-button:hover {
+  background: rgba(139, 30, 45, 0.08);
+}
+
+.region-button--active {
+  background: #8b1e2d;
+  color: #ffffff;
+}
+
+.region-button--active:hover {
+  background: #8b1e2d;
+}
+
+.region-gallery {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.region-gallery--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 24px;
+}
+
+.region-gallery__hero {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.region-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.region-gallery__thumb {
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.region-gallery__province-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5e9ea;
+  color: #8b1e2d;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
