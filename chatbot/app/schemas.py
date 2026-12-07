@@ -32,9 +32,15 @@ class ChatMessage(BaseModel):
     role: Literal["user", "model"]
     text: str
 
+class CurrentPlace(BaseModel):
+    """Địa điểm của trang người dùng đang xem (dữ liệu công khai; KHÔNG chứa thông tin cá nhân)."""
+    name: str = Field(max_length=120)
+    query: str = Field(max_length=240)
+
 class ChatRequest(BaseModel):
     message: str
     history: list[ChatMessage] = []
+    current_place: CurrentPlace | None = None
 
 class ChatResponse(BaseModel):
     reply: str
