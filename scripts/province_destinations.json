@@ -1,0 +1,334 @@
+{
+  "An Giang": [
+    "Đảo Phú Quốc",
+    "Quần đảo Nam Du",
+    "Hòn Sơn",
+    "Núi Cấm",
+    "Rừng tràm Trà Sư",
+    "Chùa Hang Hòn Phụ Tử",
+    "Miếu Bà Chúa Xứ Núi Sam",
+    "Khu du lịch Núi Sam",
+    "Làng dệt thổ cẩm Châu Phong"
+  ],
+  "Bắc Ninh": [
+    "Hồ Cấm Sơn",
+    "Chùa Bút Tháp",
+    "Chùa Dâu",
+    "Chùa Vĩnh Nghiêm",
+    "Thành cổ Xương Giang",
+    "Khu du lịch Suối Mỡ",
+    "Làng quan họ Viêm Xá",
+    "Làng tranh Đông Hồ"
+  ],
+  "Cần Thơ": [
+    "Bến Ninh Kiều",
+    "Cồn Sơn",
+    "Chùa Dơi",
+    "Chùa Kh'Leang",
+    "Thiền viện Trúc Lâm Phương Nam",
+    "Chợ nổi Cái Răng",
+    "Làng dệt chiếu Cái Chanh",
+    "Làng nghề bánh tráng Thuận Hưng"
+  ],
+  "Cao Bằng": [
+    "Động Ngườm Ngao",
+    "Hồ Thang Hen",
+    "Thác Bản Giốc",
+    "Khu di tích Pác Bó",
+    "Khu du lịch sinh thái Phia Oắc – Phia Đén",
+    "Làng rèn Phúc Sen"
+  ],
+  "Cà Mau": [
+    "Hòn Khoai",
+    "Mũi Cà Mau",
+    "Vườn quốc gia U Minh Hạ",
+    "Chùa Xiêm Cán",
+    "Khu lưu niệm Chủ tịch Hồ Chí Minh tại Bạc Liêu",
+    "Nhà Công tử Bạc Liêu",
+    "Khu du lịch sinh thái Đất Mũi",
+    "Nghề làm muối Bạc Liêu"
+  ],
+  "Đắk Lắk": [
+    "Vịnh Xuân Đài",
+    "Gành Đá Đĩa",
+    "Hồ Lắk",
+    "Thác Dray Nur",
+    "Nhà đày Buôn Ma Thuột",
+    "Tháp Nhạn",
+    "Khu du lịch Buôn Đôn",
+    "Buôn Akô Dhông"
+  ],
+  "Đà Nẵng": [
+    "Cù Lao Chàm",
+    "Bán đảo Sơn Trà",
+    "Ngũ Hành Sơn",
+    "Rừng dừa Bảy Mẫu Cẩm Thanh",
+    "Phố cổ Hội An",
+    "Thánh địa Mỹ Sơn",
+    "Sun World Bà Nà Hills",
+    "Làng gốm Thanh Hà"
+  ],
+  "Điện Biên": [
+    "Đèo Pha Đin",
+    "Hồ Pá Khoang",
+    "Di tích Chiến trường Điện Biên Phủ",
+    "Bản văn hóa Him Lam"
+  ],
+  "Đồng Nai": [
+    "Hồ Trị An",
+    "Núi Bà Rá",
+    "Vườn quốc gia Cát Tiên",
+    "Căn cứ Tà Thiết",
+    "Văn miếu Trấn Biên",
+    "Khu du lịch Bửu Long",
+    "Làng gốm Tân Vạn"
+  ],
+  "Đồng Tháp": [
+    "Cù lao Thới Sơn",
+    "Khu du lịch sinh thái Gáo Giồng",
+    "Vườn quốc gia Tràm Chim",
+    "Chùa Vĩnh Tràng",
+    "Khu di tích Xẻo Quýt",
+    "Khu di tích Gò Tháp",
+    "Làng hoa Sa Đéc",
+    "Làng nghề hủ tiếu Mỹ Tho"
+  ],
+  "Gia Lai": [
+    "Eo Gió",
+    "Biển hồ T'Nưng",
+    "Ghềnh Ráng – Tiên Sa",
+    "Thác Phú Cường",
+    "Tháp Bánh Ít",
+    "Tháp Đôi",
+    "Khu du lịch Kỳ Co",
+    "Làng Kép"
+  ],
+  "Hải Phòng": [
+    "Bãi biển Đồ Sơn",
+    "Quần đảo Cát Bà",
+    "Vịnh Lan Hạ",
+    "Đền Nghè",
+    "Khu di tích Côn Sơn – Kiếp Bạc",
+    "Đồ Sơn",
+    "Làng chạm khắc gỗ Đông Giao",
+    "Làng gốm Chu Đậu"
+  ],
+  "Hà Nội": [
+    "Hồ Gươm",
+    "Hồ Tây",
+    "Chùa Một Cột",
+    "Hoàng thành Thăng Long",
+    "Văn Miếu – Quốc Tử Giám",
+    "Vườn quốc gia Ba Vì",
+    "Làng gốm Bát Tràng",
+    "Làng lụa Vạn Phúc"
+  ],
+  "Hà Tĩnh": [
+    "Biển Xuân Thành",
+    "Đèo Ngang",
+    "Hồ Kẻ Gỗ",
+    "Vườn quốc gia Vũ Quang",
+    "Khu di tích Nguyễn Du",
+    "Ngã ba Đồng Lộc",
+    "Khu du lịch Thiên Cầm",
+    "Làng mộc Thái Yên"
+  ],
+  "Huế": [
+    "Biển Lăng Cô",
+    "Phá Tam Giang",
+    "Sông Hương",
+    "Chùa Thiên Mụ",
+    "Đại Nội Huế",
+    "Lăng Tự Đức",
+    "Vườn quốc gia Bạch Mã",
+    "Làng nón Tây Hồ"
+  ],
+  "Hưng Yên": [
+    "Biển Đồng Châu",
+    "Cồn Đen",
+    "Cồn Vành",
+    "Chùa Keo",
+    "Đền Trần Thái Bình",
+    "Phố Hiến",
+    "Khu du lịch sinh thái Cồn Đen",
+    "Làng nghề chạm bạc Đồng Xâm",
+    "Làng tương Bần"
+  ],
+  "Khánh Hòa": [
+    "Đảo Bình Ba",
+    "Đảo Điệp Sơn",
+    "Hang Rái",
+    "Thác Yang Bay",
+    "Vịnh Vĩnh Hy",
+    "Tháp Bà Ponagar",
+    "Tháp Po Klong Garai",
+    "VinWonders Nha Trang",
+    "Làng gốm Bàu Trúc"
+  ],
+  "Lai Châu": [
+    "Đèo Ô Quy Hồ",
+    "Pu Ta Leng",
+    "Quần thể hang động Pusamcap",
+    "Khu du lịch sinh thái Ô Quy Hồ",
+    "Bản Hon",
+    "Bản Sin Suối Hồ"
+  ],
+  "Lâm Đồng": [
+    "Đảo Phú Quý",
+    "Bàu Trắng",
+    "Hồ Xuân Hương",
+    "Tà Đùng",
+    "Thác Pongour",
+    "Ga Đà Lạt",
+    "Tháp Chăm Pô Sah Inư",
+    "Khu du lịch hồ Tuyền Lâm",
+    "Khu du lịch Mũi Né"
+  ],
+  "Lạng Sơn": [
+    "Động Tam Thanh",
+    "Núi Mẫu Sơn",
+    "Thung lũng Bắc Sơn",
+    "Ải Chi Lăng",
+    "Chùa Tam Thanh",
+    "Khu du lịch Mẫu Sơn",
+    "Làng du lịch cộng đồng Quỳnh Sơn"
+  ],
+  "Lào Cai": [
+    "Đỉnh Fansipan",
+    "Ruộng bậc thang Mù Cang Chải",
+    "Thung lũng Mường Hoa",
+    "Đền Thượng Lào Cai",
+    "Khu du lịch quốc gia Sa Pa",
+    "Suối khoáng nóng Trạm Tấu",
+    "Bản Cát Cát",
+    "Bản văn hóa Tú Lệ"
+  ],
+  "Nghệ An": [
+    "Đảo Hòn Ngư",
+    "Đảo chè Thanh Chương",
+    "Thác Khe Kèm",
+    "Vườn quốc gia Pù Mát",
+    "Đền Ông Hoàng Mười",
+    "Khu di tích Kim Liên",
+    "Khu du lịch biển Cửa Lò",
+    "Làng Sen"
+  ],
+  "Ninh Bình": [
+    "Quần thể danh thắng Tràng An",
+    "Tam Cốc – Bích Động",
+    "Vườn quốc gia Cúc Phương",
+    "Chùa Bái Đính",
+    "Cố đô Hoa Lư",
+    "Phủ Dầy",
+    "Khu du lịch sinh thái Thung Nham",
+    "Làng thêu ren Văn Lâm"
+  ],
+  "Phú Thọ": [
+    "Tam Đảo",
+    "Thung Nai",
+    "Vườn quốc gia Xuân Sơn",
+    "Khu di tích lịch sử Đền Hùng",
+    "Tây Thiên",
+    "Khu du lịch hồ Đại Lải",
+    "Bản Lác Mai Châu",
+    "Đền Mẫu Âu Cơ"
+  ],
+  "Quảng Ngãi": [
+    "Đảo Lý Sơn",
+    "Núi lửa Chư Đăng Ya",
+    "Thác K50",
+    "Thác Pa Sỹ",
+    "Khu chứng tích Sơn Mỹ",
+    "Nhà thờ gỗ Kon Tum",
+    "Khu du lịch Măng Đen",
+    "Làng văn hóa Kon K'Tu"
+  ],
+  "Quảng Ninh": [
+    "Đảo Cô Tô",
+    "Đảo Quan Lạn",
+    "Thác Khe Vằn",
+    "Vịnh Hạ Long",
+    "Yên Tử",
+    "Đền Cửa Ông",
+    "Khu di tích Bạch Đằng",
+    "Khu du lịch Bãi Cháy",
+    "Khu du lịch quốc tế Tuần Châu"
+  ],
+  "Quảng Trị": [
+    "Biển Nhật Lệ",
+    "Hang Sơn Đoòng",
+    "Phong Nha – Kẻ Bàng",
+    "Suối nước Moọc",
+    "Địa đạo Vịnh Mốc",
+    "Nghĩa trang liệt sĩ Trường Sơn",
+    "Thành cổ Quảng Trị",
+    "Khu du lịch sinh thái Ozo"
+  ],
+  "Sơn La": [
+    "Cao nguyên Mộc Châu",
+    "Hồ thủy điện Sơn La",
+    "Thác Dải Yếm",
+    "Nhà tù Sơn La",
+    "Khu du lịch quốc gia Mộc Châu",
+    "Bản Áng",
+    "Bản Lác"
+  ],
+  "Tây Ninh": [
+    "Núi Bà Đen",
+    "Rừng tràm Tân Lập",
+    "Vườn quốc gia Lò Gò – Xa Mát",
+    "Di tích lịch sử cách mạng Bình Thành",
+    "Tòa thánh Tây Ninh",
+    "Khu du lịch Long Điền Sơn",
+    "Làng trống Bình An"
+  ],
+  "Thái Nguyên": [
+    "Hang Phượng Hoàng – suối Mỏ Gà",
+    "Hồ Ba Bể",
+    "Chùa Hang",
+    "Khu di tích ATK Định Hóa",
+    "Khu du lịch hồ Núi Cốc",
+    "Làng chè Tân Cương",
+    "Làng văn hóa Thái Hải"
+  ],
+  "Thanh Hóa": [
+    "Biển Hải Tiến",
+    "Pù Luông",
+    "Suối cá thần Cẩm Lương",
+    "Vườn quốc gia Bến En",
+    "Khu di tích Lam Kinh",
+    "Thành nhà Hồ",
+    "Khu du lịch biển Sầm Sơn",
+    "Làng cổ Đông Sơn"
+  ],
+  "Thành phố Hồ Chí Minh": [
+    "Bãi Sau Vũng Tàu",
+    "Côn Đảo",
+    "Rừng ngập mặn Cần Giờ",
+    "Chùa Bà Thiên Hậu Bình Dương",
+    "Địa đạo Củ Chi",
+    "Dinh Độc Lập",
+    "Nhà thờ Đức Bà Sài Gòn",
+    "Khu du lịch Đại Nam"
+  ],
+  "Tuyên Quang": [
+    "Cao nguyên đá Đồng Văn",
+    "Đèo Mã Pí Lèng",
+    "Thung lũng Sủng Là",
+    "Cột cờ Lũng Cú",
+    "Khu di tích Tân Trào",
+    "Hồ Na Hang – Lâm Bình",
+    "Làng dệt lanh Lùng Tám",
+    "Làng văn hóa du lịch Lô Lô Chải"
+  ],
+  "Vĩnh Long": [
+    "Ao Bà Om",
+    "Cồn Phụng",
+    "Cù lao An Bình",
+    "Chùa Âng",
+    "Khu lưu niệm Nguyễn Đình Chiểu",
+    "Khu du lịch sinh thái Cồn Phụng",
+    "Làng gạch gốm Mang Thít",
+    "Làng hoa Cái Mơn"
+  ]
+}

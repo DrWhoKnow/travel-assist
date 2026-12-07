@@ -1,0 +1,144 @@
+.province-guide-page {
+  background: #fff;
+  min-height: 100vh;
+}
+
+.province-guide__appbar {
+  background: #fff;
+}
+
+.province-guide__hero {
+  position: relative;
+  min-height: 420px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+}
+
+.province-guide__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.province-guide__hero-content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 72px;
+}
+
+.province-guide__title {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.province-guide__intro {
+  max-width: 640px;
+  opacity: 0.95;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.province-guide__hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.province-guide__btn-primary {
+  background: #8b1e2d !important;
+  color: #fff !important;
+}
+
+.province-guide__btn-primary:hover {
+  background: #6a0109 !important;
+}
+
+.province-guide__btn-secondary {
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+.province-guide__info-row {
+  margin-bottom: 16px;
+}
+
+.province-guide__info-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  height: 100%;
+}
+
+.province-guide__info-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.province-guide__info-label {
+  font-size: 0.8rem;
+  color: #6a0109;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.province-guide__info-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.province-guide__info-desc {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+.province-guide__section {
+  margin-top: 36px;
+}
+
+.province-guide__section-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #2b2b2b;
+}
+
+.province-guide__merged-note {
+  font-style: italic;
+  color: #8b1e2d;
+  margin-bottom: 8px;
+}
+
+.province-guide__overview-text {
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.province-guide__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.province-guide__list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  line-height: 1.6;
+}
+
+.province-guide__list-item-name {
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.province-guide__list-item-desc {
+  color: #555;
+}
