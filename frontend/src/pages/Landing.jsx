@@ -159,11 +159,15 @@ export default function Landing() {
 
     setLastQuery(query);
     const normalizedQuery = normalizeForSearch(query);
-    const matches = destinations.filter(
+    const partialMatches = destinations.filter(
       (d) =>
         normalizeForSearch(d.name).includes(normalizedQuery) ||
         normalizeForSearch(d.province).includes(normalizedQuery)
     );
+    // Nếu có địa danh trùng khớp chính xác với từ khóa (vd "Hội An") thì chỉ lấy đúng địa danh đó,
+    // tránh hiện thêm các bản ghi trùng/gần giống như "Phố cổ Hội An" cho cùng một điểm đến
+    const exactMatches = partialMatches.filter((d) => normalizeForSearch(d.name) === normalizedQuery);
+    const matches = exactMatches.length > 0 ? exactMatches : partialMatches;
 
     if (matches.length === 0) {
       // Không khớp địa danh nào có sẵn trong hệ thống -> giữ hành vi cũ, hỏi trợ lý AI
