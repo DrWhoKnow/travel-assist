@@ -45,6 +45,12 @@ const ChatbotWidget = forwardRef(function ChatbotWidget(_, ref) {
   // Id cuộc trò chuyện đang lưu lịch sử (chỉ tạo khi người dùng đã đăng nhập); dùng ref để
   // tránh bị stale khi truy cập trong callback async
   const conversationIdRef = useRef(null);
+  // Hàng đợi câu hỏi gửi tới khi bot đang trả lời câu trước, để không bị rớt mất
+  const queueRef = useRef([]);
+  // Câu hỏi cuối cùng đã gửi, để bỏ qua các lần gọi askAbout lặp lại liên tiếp (ví dụ Enter nhiều lần)
+  const lastSentRef = useRef(null);
+  // Câu hỏi đang chờ người dùng đăng nhập xong mới gửi
+  const pendingAfterLoginRef = useRef(null);
 
   // Lưu lịch sử trò chuyện vào chat-service (best-effort — lỗi lưu không làm gián đoạn chat)
   const persistExchange = async (userText, botText) => {
@@ -94,6 +100,8 @@ const ChatbotWidget = forwardRef(function ChatbotWidget(_, ref) {
       ]);
     } finally {
       setSending(false);
+      const next = queueRef.current.shift();
+      if (next) sendMessage(next);
     }
   };
 
@@ -105,10 +113,23 @@ const ChatbotWidget = forwardRef(function ChatbotWidget(_, ref) {
   };
 
   useImperativeHandle(ref, () => ({
-    askAbout: (text) => {
-      if (!text?.trim()) return;
+    askAbout: (rawText) => {
+      const text = rawText?.trim();
+      if (!text || text === lastSentRef.current) return;
+      lastSentRef.current = text;
       setOpen(true);
-      sendMessage(text.trim());
+
+      if (!isAuthenticated()) {
+        pendingAfterLoginRef.current = text;
+        setLoggedIn(false);
+        return;
+      }
+
+      if (sending) {
+        queueRef.current.push(text);
+      } else {
+        sendMessage(text);
+      }
     },
   }));
 
@@ -193,7 +214,16 @@ const ChatbotWidget = forwardRef(function ChatbotWidget(_, ref) {
                 }}
               >
                 <Box width="100%">
-                  <LoginForm onSuccess={() => setLoggedIn(true)} googleButtonWidth={240} compact />
+                  <LoginForm
+                    onSuccess={() => {
+                      setLoggedIn(true);
+                      const pending = pendingAfterLoginRef.current;
+                      pendingAfterLoginRef.current = null;
+                      if (pending) sendMessage(pending);
+                    }}
+                    googleButtonWidth={240}
+                    compact
+                  />
                 </Box>
               </Box>
             </Box>
